@@ -154,3 +154,55 @@ def test_rlevelsev_is_a_grasp_program_not_a_custom_command():
     cfg, _ = config.load(os.path.join(ROOT, "demos", "example4.json"))
     assert "rlevelseV" in [job["step"] for job in cfg["jobs"]]
     assert all("rlevelseV" not in text for _, text in config.custom_commands(cfg))
+
+
+def test_demo_grasp_tools_are_program_pages():
+    """fical、rdensity、rmixextract、rtransition_phase、rwfnmchfmcdf、lscomp.pl 都是 GRASP2018 自带的程序：
+    示例改用程序页后不再有需要确认的自定义命令 (生成的脚本不变，见 tests/golden)。hf 的输入格式复杂，仍为自定义命令。"""
+    tools = ("fical", "rdensity", "rmixextract", "rtransition_phase", "rwfnmchfmcdf", "lscomp.pl")
+    for name in ("case4", "example2", "example2_coupling", "example4", "example8", "example9"):
+        cfg, _ = config.load(os.path.join(ROOT, "demos", f"{name}.json"))
+        assert all(text.split()[0] not in tools for _, text in config.custom_commands(cfg)), name
+
+
+def test_rtransition_phase_asks_like_rtransition():
+    phase, plain = config.STEPS["rtransition_phase"], config.STEPS["rtransition"]
+    v = dict(plain.defaults(), kind="E1,M1,E2", m1_diffj=True)
+    assert phase.prog == "rtransition_phase" and not phase.mpi
+    assert phase.stdin(dict(phase.defaults(), **{k: v[k] for k in ("ci", "init", "final", "kind", "m1_diffj")})) \
+        == plain.stdin(v) == "y\ny\noddCI6\nevenCI6\nE1,M1,E2\ny\nn\n"
+    assert phase.outputs(v) == ["oddCI6.evenCI6.ct"]
+
+
+def test_rdensity_input_and_files():
+    step = config.STEPS["rdensity"]
+    v = dict(step.defaults(), state="n4", order="2")
+    assert step.stdin(v) == "y\nn4\ny\n2\n"
+    assert step.outputs(v) == ["n4.cd", "n4.nw"] and step.inputs(dict(v, ci=False))[-1] == "n4.m"
+    with pytest.raises(ValueError):
+        step.validate(dict(v, state="a" * 24))
+
+
+def test_fical_question_order():
+    step = config.STEPS["fical"]
+    v = dict(step.defaults(), m1="141.9", m2="149.9", dr2="-1.3")
+    # 默认设置：不问计算内容、单位、相对论修正和模型；按简单模型问两个质量和 δ<r²>
+    assert step.stdin(v) == "y\nevenCI4\noddCI4\ny\ny\n141.9\n149.9\n-1.3\n"
+    soph = dict(v, default=False, unit="meV", soph=True, iso1="1,2,3,4,5,6", iso2="1 2 3 4 5 0.28d0")
+    assert step.stdin(soph) == "n\nevenCI4\noddCI4\ny\ny\nboth\nmeV\ny\ny\n1,2,3,4,5,6\n1 2 3 4 5 0.28d0\n"
+    # 只算参数：不问模型，也不读同位素数据
+    assert step.stdin(dict(soph, kind="para", iso1="")) == "n\nevenCI4\noddCI4\ny\ny\npara\nmeV\ny\n"
+    assert step.outputs(dict(v, ci=False)) == ["evenCI4.oddCI4.fi"]
+    for bad in (dict(soph, iso1="1,2,3"), dict(v, dr2="x"), dict(v, state1="a" * 50, state2="b" * 50)):
+        with pytest.raises(ValueError):
+            step.validate(bad)
+
+
+def test_lscomp_asks_ci_only_with_gj():
+    step = config.STEPS["lscomp.pl"]
+    v = dict(step.defaults(), skip="12")
+    assert step.stdin(v) == "even4\nodd4\nn\nn\n12\n"
+    assert step.stdin(dict(v, gj=True, ci=False, eobs=True, state2="")) == "even4\n\ny\nn\ny\n12\n"
+    assert step.inputs(dict(v, state2="")) == ["even4.lsj.lbl", "even4.lsj.lbl"]
+    with pytest.raises(ValueError):
+        step.validate(dict(v, skip="-1"))

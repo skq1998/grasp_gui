@@ -103,7 +103,10 @@ Symmetry List File"). The importing GUI checks these limits (`grasp_gui check`).
 | Program tab | Field | Limit | Source |
 |---|---|---|---|
 | jj2lsj, rhfs, ris4, rhfszeeman95, Coupling (jj2lsj files) | `state` | 23 characters | `jj2lsj_code.f90`, `hfs92.f90`, `ris.f90`, `hfszeeman06.f90`: `NAME*24` |
-| rbiotransform, rtransition | `init`, `final` | 23 characters each | `fname.f90`: `NAME(2)*24` |
+| rbiotransform, rtransition, rtransition_phase | `init`, `final` | 23 characters each | `fname.f90`: `NAME(2)*24` |
+| rdensity | `state` | 23 characters | `rdensity.f90`: `NAME*24` |
+| fical | `state1`, `state2` | 80 characters each (GUI limit), and `state1.state2.cfi` at most 100 bytes | `fical.f90`: `character(len=100)` |
+| lscomp.pl | `state1`, `state2` | 80 characters each (GUI limit) | Perl script, no fixed length |
 | rmixextract | `state` | 64 characters | `rmixextract.f90`: `StrInput*64` |
 | rasfsplit, rmixaccumulate | `state` | 80 characters (GUI limit; program: 100 / 199) | `rasfsplit.f90`, `rmixaccumulate.f90` |
 | rci | `state` | 127 characters | `rci92.f90`: `NAME*128` |

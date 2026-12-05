@@ -733,6 +733,68 @@ EN = {
     "M1 跃迁只计算不同 J 的能级之间": "M1 transitions only between levels with different J",
     "E2 跃迁只计算不同 J 的能级之间": "E2 transitions only between levels with different J",
     "跃迁类型含 M1 时询问": "asked when the types include M1",
+    # rtransition_phase
+    "与 rtransition 相同，输出中另给出带相位 (符号) 的跃迁矩阵元 (需先运行 rbiotransform)。":
+        "Same as rtransition; the output also gives the transition matrix elements with their phase (sign) "
+        "(run rbiotransform first).",
+    # rdensity
+    "计算径向电子密度和自然轨道。读取 isodata、name.c、name.w、name.(c)m；输出 name.(c)d 和自然轨道 name.nw。":
+        "Compute the radial electron density and natural orbitals. Reads isodata, name.c, name.w, name.(c)m; "
+        "writes name.(c)d and the natural orbitals name.nw.",
+    "本征矢的排序方式": "Order of the eigenvectors",
+    "按主成分": "By dominant component",
+    "按本征值从大到小": "By decreasing eigenvalue",
+    "排序方式必须为 1 或 2": "The ordering must be 1 or 2",
+    # rwfnmchfmcdf
+    "把非相对论径向轨道 (如 hf 的 wfn.out) 转换为 GRASP 格式。读取 wfn.inp；输出 rwfn.out。"
+    "通常先把 wfn.out 复制为 wfn.inp，之后把 rwfn.out 复制为 rwfn.inp 供 rmcdhf 使用。":
+        "Convert non-relativistic radial orbitals (such as wfn.out from hf) to GRASP format. Reads wfn.inp; "
+        "writes rwfn.out. Usually copy wfn.out to wfn.inp first, and afterwards rwfn.out to rwfn.inp for rmcdhf.",
+    # fical
+    "由两个态的 ris4 输出计算谱线的同位素移位参数和 / 或移位能量。读取 state1.(c)i、state2.(c)i、isodata"
+    " (以及存在时的 .lsj.lbl)；输出 state1.state2.(c)fi。":
+        "Compute line isotope shift parameters and/or shift energies from the ris4 outputs of two states. "
+        "Reads state1.(c)i, state2.(c)i, isodata (and .lsj.lbl if present); writes state1.state2.(c)fi.",
+    "态 1 名称": "State 1 name",
+    "态 2 名称": "State 2 name",
+    "读 .ci，否则读 .i": "reads .ci, otherwise .i",
+    "ris4 计算了高阶场移电子因子": "ris4 computed higher-order field shift electronic factors",
+    "ris4 中勾选了高阶场移电子因子": "checked on the ris4 page",
+    "默认设置": "Default settings",
+    "计算参数和能量、GHz、相对论修正的质量移位参数、简单模型":
+        "parameters and energies, GHz, relativistically corrected mass shift parameters, simple model",
+    "计算内容": "Compute",
+    "参数和能量": "Parameters and energies",
+    "只算参数": "Parameters only",
+    "只算能量": "Energies only",
+    "频率": "Frequency",
+    "单位": "Units",
+    "使用相对论修正的质量移位参数": "Use relativistically corrected mass shift parameters",
+    "径向矩用精细模型": "Sophisticated model for radial moments",
+    "计算能量时询问；默认设置时不用": "asked when energies are computed; not used with default settings",
+    "同位素 1 质量 (amu)": "Isotope 1 mass (amu)",
+    "同位素 2 质量 (amu)": "Isotope 2 mass (amu)",
+    "δ<r²> (同位素 1 − 同位素 2，fm²)": "δ<r²> (isotope 1 − isotope 2, fm²)",
+    "简单模型": "simple model",
+    "同位素 1 参数": "Isotope 1 data",
+    "同位素 2 参数": "Isotope 2 data",
+    "精细模型：质量、rms 半径、t、ω、β20、β40，逗号分隔":
+        "sophisticated model: mass, rms radius, t, ω, β20, β40, comma separated",
+    "{label}须为 {n} 个数": "{label} must be {n} numbers",
+    "fical 的计算内容或单位不正确": "Invalid fical computation or units",
+    # lscomp.pl
+    "生成能级的 LS 成分表 lscomp.tex 和 rtabtrans2 可用的 energylabel.latex。读取 state.lsj.lbl，"
+    "列出 g_J 时还读 state.(c)h。":
+        "Write the LS composition table lscomp.tex and energylabel.latex for rtabtrans2. Reads state.lsj.lbl, "
+        "and state.(c)h when g_J is listed.",
+    "空 = 与态 1 相同": "empty = same as state 1",
+    "在能级表中列出朗德 g_J 因子": "List Landé g_J factors in the energy table",
+    "g_J 来自 CI 计算": "g_J from a CI calculation",
+    "读 .ch，否则读 .h": "reads .ch, otherwise .h",
+    "加一个空列填写实验能量 e_obs": "Add an empty column for observed energies e_obs",
+    "标记开头跳过的字符数": "Characters to skip at the start of labels",
+    "如各态的标记都以 1s(2). 开头时为 6": "e.g. 6 when every label starts with 1s(2).",
+    "跳过的字符数必须是非负整数": "The number of characters to skip must be a non-negative integer",
     "跃迁类型含 E2 时询问": "asked when the types include E2",
     "屏蔽类氢，关联轨道增加 Z (custom Z)": "Screened Hydrogenic, increased Z for correlation orbitals (custom Z)",
     "  关联轨道的 Z 增加量": "  Increase in Z for correlation orbitals",
@@ -2949,6 +3011,7 @@ class RMixExtract(Step):
         Entry("cutoff", "混合系数绝对值下限", "0.01", added="2.5.0"),
         Check("sort", "按混合系数排序 CSF", True, added="2.5.0"),
         Entry("saveas", "结果 rcsf.out 保存为", "", "空 = 不复制", added="2.5.0"),
+        Entry("log", "输出日志文件", "", added="2.11.4"),
     ]
 
     def validate(self, v):
@@ -3212,6 +3275,177 @@ class RTransition(Step):
         return [self.outputs(v, run)[0] + ".lsj", stem + ".[+-][0-9]T"]
 
 
+class RTransitionPhase(RTransition):
+    """GRASP2018 src/appl/rtransition90_phase：输入、读写的文件与 rtransition 相同 (只有 oscl.f90、printa.f90 不同)，
+    输出中每条跃迁多一列带符号的约化矩阵元。没有并行版本。"""
+    key = name = prog = "rtransition_phase"
+    mpi = False
+    fields = [
+        Note("与 rtransition 相同，输出中另给出带相位 (符号) 的跃迁矩阵元 (需先运行 rbiotransform)。"),
+        *RTransition.fields[1:-1],
+        Entry("log", "输出日志文件", "out_transition_phase"),
+    ]
+
+
+class RDensity(Step):
+    """GRASP2018 src/appl/rdensity：默认设置 (GETYN)、态名称、是否 CI，然后 natorbnew.f90:80–86 询问本征矢的排序方式。
+    非默认设置要回答光速、微扰处理和径向网格等问题，这里不提供。"""
+    key = name = prog = "rdensity"
+    fields = [
+        Note("计算径向电子密度和自然轨道。读取 isodata、name.c、name.w、name.(c)m；输出 name.(c)d 和自然轨道 name.nw。"),
+        Entry("state", "态名称", "n4"),
+        Check("ci", "混合系数来自 CI 计算", True, "否则读 .m"),
+        Choice("order", "本征矢的排序方式", [("1", "按主成分"), ("2", "按本征值从大到小")]),
+        Entry("log", "输出日志文件", ""),
+    ]
+
+    def validate(self, v):
+        state_name(v["state"], 23, "rdensity")        # rdensity.f90: NAME*24
+        if v["order"] not in ("1", "2"):
+            raise ValueError(T("排序方式必须为 1 或 2"))
+
+    def stdin(self, v):
+        self.validate(v)
+        return answers(["y", v["state"].strip(), yn(v["ci"]), v["order"]])
+
+    def inputs(self, v, run=None):
+        return ["isodata"] + [v["state"].strip() + ext for ext in (".c", ".w", ".cm" if v["ci"] else ".m")]
+
+    def outputs(self, v, run=None):
+        # setdens.f90:34–36；natorbnew.f90:490
+        state = v["state"].strip()
+        return [state + (".cd" if v["ci"] else ".d"), state + ".nw"]
+
+
+class RWfnMchfMcdf(Step):
+    """GRASP2018 src/tool/rwfnmchfmcdf.f90：不读标准输入，只读 wfn.inp、写 rwfn.out。"""
+    key = name = prog = "rwfnmchfmcdf"
+    fields = [
+        Note("把非相对论径向轨道 (如 hf 的 wfn.out) 转换为 GRASP 格式。读取 wfn.inp；输出 rwfn.out。"
+             "通常先把 wfn.out 复制为 wfn.inp，之后把 rwfn.out 复制为 rwfn.inp 供 rmcdhf 使用。"),
+        Entry("log", "输出日志文件", ""),
+    ]
+
+    def inputs(self, v, run=None):
+        return ["wfn.inp"]
+
+    def outputs(self, v, run=None):
+        return ["rwfn.out"]
+
+
+def fical_numbers(value, count, label):
+    """fical 用表控格式读入实数 (fical.f90:187–197)：逗号或空格分隔，允许 1.5d0 这类写法。"""
+    words = [w for w in re.split(r"[\s,]+", value.strip()) if w]
+    if len(words) != count or not all(re.fullmatch(
+            r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eEdD][+-]?[0-9]+)?", w) for w in words):
+        raise ValueError(T("{label}须为 {n} 个数", label=T(label), n=count))
+    return value.strip()
+
+
+class Fical(Step):
+    """GRASP2018 src/tool/fical.f90:116–198 的提问顺序。默认设置为 both、GHz、相对论修正的质量移位参数、简单模型。"""
+    key = name = prog = "fical"
+    fields = [
+        Note("由两个态的 ris4 输出计算谱线的同位素移位参数和 / 或移位能量。读取 state1.(c)i、state2.(c)i、isodata"
+             " (以及存在时的 .lsj.lbl)；输出 state1.state2.(c)fi。"),
+        Entry("state1", "态 1 名称", "evenCI4"),
+        Entry("state2", "态 2 名称", "oddCI4"),
+        Check("ci", "混合系数来自 CI 计算", True, "读 .ci，否则读 .i"),
+        Check("efac", "ris4 计算了高阶场移电子因子", True, "ris4 中勾选了高阶场移电子因子"),
+        Check("default", "默认设置", True, "计算参数和能量、GHz、相对论修正的质量移位参数、简单模型"),
+        Choice("kind", "计算内容", [("both", "参数和能量"), ("para", "只算参数"), ("ener", "只算能量")], enabled_by=("default", False)),
+        Choice("unit", "单位", [("GHz", "频率"), ("MHz", "频率"), ("meV", "能量")], enabled_by=("default", False)),
+        Check("rel", "使用相对论修正的质量移位参数", True, enabled_by=("default", False)),
+        Check("soph", "径向矩用精细模型", False, "计算能量时询问；默认设置时不用", enabled_by=("default", False)),
+        Entry("m1", "同位素 1 质量 (amu)", "141.907719", "简单模型"),
+        Entry("m2", "同位素 2 质量 (amu)", "149.920887", "简单模型"),
+        Entry("dr2", "δ<r²> (同位素 1 − 同位素 2，fm²)", "-1.3", "简单模型"),
+        Entry("iso1", "同位素 1 参数", "", "精细模型：质量、rms 半径、t、ω、β20、β40，逗号分隔",
+              enabled_by="soph"),
+        Entry("iso2", "同位素 2 参数", "", "精细模型：质量、rms 半径、t、ω、β20、β40，逗号分隔",
+              enabled_by="soph"),
+        Entry("log", "输出日志文件", ""),
+    ]
+
+    def effective(self, v):
+        """默认设置时程序不再询问后四项，按 fical.f90:143–147 取值。"""
+        if v["default"]:
+            return "both", False
+        return v["kind"], v["soph"] and v["kind"] != "para"
+
+    def validate(self, v):
+        s1, s2 = (tool_state(v[key]) for key in ("state1", "state2"))
+        # fical.f90:20：state1、state2 和输出文件名都是 character(len=100)
+        file_name(f"{s1}.{s2}.cfi", 100, "fical", "state2")
+        if v["kind"] not in ("both", "para", "ener") or v["unit"] not in ("GHz", "MHz", "meV"):
+            raise ValueError(T("fical 的计算内容或单位不正确"))
+        kind, soph = self.effective(v)
+        if kind != "para":
+            if soph:
+                fical_numbers(v["iso1"], 6, "同位素 1 参数")
+                fical_numbers(v["iso2"], 6, "同位素 2 参数")
+            else:
+                for key, label in (("m1", "同位素 1 质量 (amu)"), ("m2", "同位素 2 质量 (amu)"),
+                                   ("dr2", "δ<r²> (同位素 1 − 同位素 2，fm²)")):
+                    fical_numbers(v[key], 1, label)
+
+    def stdin(self, v):
+        self.validate(v)
+        kind, soph = self.effective(v)
+        lines = [yn(v["default"]), v["state1"].strip(), v["state2"].strip(), yn(v["ci"]), yn(v["efac"])]
+        if not v["default"]:
+            lines += [kind, v["unit"], yn(v["rel"])]
+            if kind != "para":
+                lines.append(yn(soph))
+        if kind != "para":
+            lines += [v["iso1"].strip(), v["iso2"].strip()] if soph else [v[k].strip() for k in ("m1", "m2", "dr2")]
+        return answers(lines)
+
+    def inputs(self, v, run=None):
+        return ["isodata"] + [v[key].strip() + (".ci" if v["ci"] else ".i") for key in ("state1", "state2")]
+
+    def outputs(self, v, run=None):
+        return [f"{v['state1'].strip()}.{v['state2'].strip()}." + ("cfi" if v["ci"] else "fi")]
+
+
+class LsComp(Step):
+    """GRASP2018 src/tool/lscomp.pl:24–100：两个态名 (第二个为空时与第一个相同)、是否列出 g_J (是时再问是否来自 CI)、
+    是否加 e_obs 空列、标记中跳过的字符数。"""
+    key = name = prog = "lscomp.pl"
+    fields = [
+        Note("生成能级的 LS 成分表 lscomp.tex 和 rtabtrans2 可用的 energylabel.latex。读取 state.lsj.lbl，"
+             "列出 g_J 时还读 state.(c)h。"),
+        Entry("state1", "态 1 名称", "even4"),
+        Entry("state2", "态 2 名称", "odd4", "空 = 与态 1 相同"),
+        Check("gj", "在能级表中列出朗德 g_J 因子", False),
+        Check("ci", "g_J 来自 CI 计算", True, "读 .ch，否则读 .h", enabled_by="gj"),
+        Check("eobs", "加一个空列填写实验能量 e_obs", False),
+        Entry("skip", "标记开头跳过的字符数", "0", "如各态的标记都以 1s(2). 开头时为 6"),
+        Entry("log", "输出日志文件", ""),
+    ]
+
+    def validate(self, v):
+        tool_state(v["state1"])
+        if v["state2"].strip():
+            tool_state(v["state2"])
+        if not re.fullmatch(r"[0-9]+", v["skip"].strip()):
+            raise ValueError(T("跳过的字符数必须是非负整数"))
+
+    def stdin(self, v):
+        self.validate(v)
+        lines = [v["state1"].strip(), v["state2"].strip(), yn(v["gj"])]
+        if v["gj"]:
+            lines.append(yn(v["ci"]))
+        return answers(lines + [yn(v["eobs"]), v["skip"].strip()])
+
+    def inputs(self, v, run=None):
+        states = [v["state1"].strip(), v["state2"].strip() or v["state1"].strip()]
+        return [s + ".lsj.lbl" for s in states]
+
+    def outputs(self, v, run=None):
+        return ["lscomp.tex", "energylabel.latex"]
+
+
 class Custom(Step):
     key = "custom"
     name = "自定义"
@@ -3238,10 +3472,10 @@ class Custom(Step):
 
 
 STEPS = [RNucleus(), RcsfGenerate(), RcsfInteract(), RcsfSplit(), RcsfZeroFirst(), RAngular(), RWfnEstimate(), RMcdhf(), RSave(),
-         RCi(), Jj2lsj(), Coupling(), RHfs(), RHfsZeeman95(), RIs4(), RMixExtract(), RMixAccumulate(), RTabHfs(),
-         RAsfSplit(), RLevels(), RLevelseV(),
-         RTableLevels(), RTabTrans1(), RTabTrans2(),
-         RBioTransform(), RTransition(), Custom()]
+         RCi(), Jj2lsj(), Coupling(), RHfs(), RHfsZeeman95(), RIs4(), Fical(), RDensity(), RMixExtract(), RMixAccumulate(),
+         RTabHfs(), RAsfSplit(), RLevels(), RLevelseV(),
+         RTableLevels(), LsComp(), RTabTrans1(), RTabTrans2(),
+         RBioTransform(), RTransition(), RTransitionPhase(), RWfnMchfMcdf(), Custom()]
 
 _BLOCK_LEVEL_STEPS = {step.key: step for step in STEPS if isinstance(step, BlockLevelsStep)}
 
@@ -3294,9 +3528,10 @@ def refresh_block_input(job):
 STEP_GROUPS = [
     ("准备", ["rnucleus", "rcsfgenerate", "rcsfinteract", "rcsfsplit", "rcsfzerofirst"]),
     ("自洽场与 CI", ["rangular", "rwfnestimate", "rmcdhf", "rsave", "rci"]),
-    ("性质与跃迁", ["rhfs", "rhfszeeman95", "ris4", "rbiotransform", "rtransition"]),
-    ("结果与工具", ["jj2lsj", "coupling", "rlevels", "rlevelseV", "rtablevels", "rtabtrans1", "rtabtrans2",
-                  "rmixextract", "rmixaccumulate", "rtabhfs", "rasfsplit", "custom"]),
+    ("性质与跃迁", ["rhfs", "rhfszeeman95", "ris4", "fical", "rdensity", "rbiotransform", "rtransition",
+                  "rtransition_phase"]),
+    ("结果与工具", ["jj2lsj", "coupling", "rlevels", "rlevelseV", "rtablevels", "lscomp.pl", "rtabtrans1", "rtabtrans2",
+                  "rmixextract", "rmixaccumulate", "rtabhfs", "rasfsplit", "rwfnmchfmcdf", "custom"]),
 ]
 assert sorted(k for _, keys in STEP_GROUPS for k in keys) == sorted(s.key for s in STEPS)
 

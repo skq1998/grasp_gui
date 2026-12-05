@@ -351,11 +351,14 @@
    }
   },
   {
-   "step": "custom",
+   "step": "lscomp.pl",
    "vals": {
-    "prog": "lscomp.pl",
-    "args": "",
-    "stdin": "even4\nodd4\nn\nn\n12\n",
+    "state1": "even4",
+    "state2": "odd4",
+    "gj": false,
+    "ci": true,
+    "eobs": false,
+    "skip": "12",
     "log": ""
    }
   }
