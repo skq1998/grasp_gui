@@ -229,6 +229,43 @@ program `ris4`; `group`: "odd" / "even"
 | `save` | bool | `true` | 保存角系数 (name.IOB / name.ITB)，以后重复计算时直接读取 / Save angular coefficients (name.IOB / name.ITB) for later runs — 这两个文件已存在时程序不询问 / not asked when these files already exist |
 | `log` | string | `""` | 输出日志文件 / Output log file |
 
+## `fical`
+
+program `fical`
+
+> 由两个态的 ris4 输出计算谱线的同位素移位参数和 / 或移位能量。读取 state1.(c)i、state2.(c)i、isodata (以及存在时的 .lsj.lbl)；输出 state1.state2.(c)fi。 / Compute line isotope shift parameters and/or shift energies from the ris4 outputs of two states. Reads state1.(c)i, state2.(c)i, isodata (and .lsj.lbl if present); writes state1.state2.(c)fi.
+
+| key | type | default | meaning / 含义 |
+|---|---|---|---|
+| `state1` | string | `"evenCI4"` | 态 1 名称 / State 1 name |
+| `state2` | string | `"oddCI4"` | 态 2 名称 / State 2 name |
+| `ci` | bool | `true` | 混合系数来自 CI 计算 / Mixing coefficients from CI calculation — 读 .ci，否则读 .i / reads .ci, otherwise .i |
+| `efac` | bool | `true` | ris4 计算了高阶场移电子因子 / ris4 computed higher-order field shift electronic factors — ris4 中勾选了高阶场移电子因子 / checked on the ris4 page |
+| `default` | bool | `true` | 默认设置 / Default settings — 计算参数和能量、GHz、相对论修正的质量移位参数、简单模型 / parameters and energies, GHz, relativistically corrected mass shift parameters, simple model |
+| `kind` | choice | `"both"` | 计算内容 / Compute<br>`both` = 参数和能量 / Parameters and energies, `para` = 只算参数 / Parameters only, `ener` = 只算能量 / Energies only |
+| `unit` | choice | `"GHz"` | 单位 / Units<br>`GHz` = 频率 / Frequency, `MHz` = 频率 / Frequency, `meV` = 能量 / Energy |
+| `rel` | bool | `true` | 使用相对论修正的质量移位参数 / Use relativistically corrected mass shift parameters |
+| `soph` | bool | `false` | 径向矩用精细模型 / Sophisticated model for radial moments — 计算能量时询问；默认设置时不用 / asked when energies are computed; not used with default settings |
+| `m1` | string | `"141.907719"` | 同位素 1 质量 (amu) / Isotope 1 mass (amu) — 简单模型 / simple model |
+| `m2` | string | `"149.920887"` | 同位素 2 质量 (amu) / Isotope 2 mass (amu) — 简单模型 / simple model |
+| `dr2` | string | `"-1.3"` | δ<r²> (同位素 1 − 同位素 2，fm²) / δ<r²> (isotope 1 − isotope 2, fm²) — 简单模型 / simple model |
+| `iso1` | string | `""` | 同位素 1 参数 / Isotope 1 data — 精细模型：质量、rms 半径、t、ω、β20、β40，逗号分隔 / sophisticated model: mass, rms radius, t, ω, β20, β40, comma separated |
+| `iso2` | string | `""` | 同位素 2 参数 / Isotope 2 data — 精细模型：质量、rms 半径、t、ω、β20、β40，逗号分隔 / sophisticated model: mass, rms radius, t, ω, β20, β40, comma separated |
+| `log` | string | `""` | 输出日志文件 / Output log file |
+
+## `rdensity`
+
+program `rdensity`
+
+> 计算径向电子密度和自然轨道。读取 isodata、name.c、name.w、name.(c)m；输出 name.(c)d 和自然轨道 name.nw。 / Compute the radial electron density and natural orbitals. Reads isodata, name.c, name.w, name.(c)m; writes name.(c)d and the natural orbitals name.nw.
+
+| key | type | default | meaning / 含义 |
+|---|---|---|---|
+| `state` | string | `"n4"` | 态名称 / State name |
+| `ci` | bool | `true` | 混合系数来自 CI 计算 / Mixing coefficients from CI calculation — 否则读 .m / otherwise .m is read |
+| `order` | choice | `"1"` | 本征矢的排序方式 / Order of the eigenvectors<br>`1` = 按主成分 / By dominant component, `2` = 按本征值从大到小 / By decreasing eigenvalue |
+| `log` | string | `""` | 输出日志文件 / Output log file |
+
 ## `rmixextract`
 
 program `rmixextract`; `group`: "odd" / "even"
@@ -243,6 +280,7 @@ program `rmixextract`; `group`: "odd" / "even"
 | `cutoff` | string | `"0.01"` | 混合系数绝对值下限 / Minimum absolute mixing coefficient *(2.5.0)* |
 | `sort` | bool | `true` | 按混合系数排序 CSF / Sort CSFs by mixing coefficient *(2.5.0)* |
 | `saveas` | string | `""` | 结果 rcsf.out 保存为 / Save the result rcsf.out as — 空 = 不复制 / empty = no copy *(2.5.0)* |
+| `log` | string | `""` | 输出日志文件 / Output log file *(2.11.4)* |
 
 ## `rmixaccumulate`
 
@@ -312,6 +350,22 @@ program `rtablevels`
 | `nskip` | string | `"0"` | 标签开头跳过的字符数 / Characters to skip at the start of labels — 如标签以闭壳芯 1s(2). 开头，跳过 6 个字符 / e.g. skip 6 when labels start with the core 1s(2). |
 | `files` | text | `"energy3"` | 能级文件 / Energy files — 每行一个，按活跃集从小到大；在 rlevels 页用“输出日志文件”生成 / one per line, smallest active set first; write them with the output log file of the rlevels tab |
 
+## `lscomp.pl`
+
+program `lscomp.pl`
+
+> 生成能级的 LS 成分表 lscomp.tex 和 rtabtrans2 可用的 energylabel.latex。读取 state.lsj.lbl，列出 g_J 时还读 state.(c)h。 / Write the LS composition table lscomp.tex and energylabel.latex for rtabtrans2. Reads state.lsj.lbl, and state.(c)h when g_J is listed.
+
+| key | type | default | meaning / 含义 |
+|---|---|---|---|
+| `state1` | string | `"even4"` | 态 1 名称 / State 1 name |
+| `state2` | string | `"odd4"` | 态 2 名称 / State 2 name — 空 = 与态 1 相同 / empty = same as state 1 |
+| `gj` | bool | `false` | 在能级表中列出朗德 g_J 因子 / List Landé g_J factors in the energy table |
+| `ci` | bool | `true` | g_J 来自 CI 计算 / g_J from a CI calculation — 读 .ch，否则读 .h / reads .ch, otherwise .h |
+| `eobs` | bool | `false` | 加一个空列填写实验能量 e_obs / Add an empty column for observed energies e_obs |
+| `skip` | string | `"0"` | 标记开头跳过的字符数 / Characters to skip at the start of labels — 如各态的标记都以 1s(2). 开头时为 6 / e.g. 6 when every label starts with 1s(2). |
+| `log` | string | `""` | 输出日志文件 / Output log file |
+
 ## `rtabtrans1`
 
 program `rtabtrans1`
@@ -369,6 +423,32 @@ program `rtransition`; MPI `rtransition_mpi`
 | `m1_diffj` | bool | `false` | M1 跃迁只计算不同 J 的能级之间 / M1 transitions only between levels with different J — 跃迁类型含 M1 时询问 / asked when the types include M1 |
 | `e2_diffj` | bool | `false` | E2 跃迁只计算不同 J 的能级之间 / E2 transitions only between levels with different J — 跃迁类型含 E2 时询问 / asked when the types include E2 |
 | `log` | string | `"out_transition"` | 输出日志文件 / Output log file |
+
+## `rtransition_phase`
+
+program `rtransition_phase`
+
+> 与 rtransition 相同，输出中另给出带相位 (符号) 的跃迁矩阵元 (需先运行 rbiotransform)。 / Same as rtransition; the output also gives the transition matrix elements with their phase (sign) (run rbiotransform first).
+
+| key | type | default | meaning / 含义 |
+|---|---|---|---|
+| `ci` | bool | `true` | 混合系数来自 CI 计算 / Mixing coefficients from CI calculation |
+| `init` | string | `"oddCI6"` | 初态名称 / Initial state name |
+| `final` | string | `"evenCI6"` | 末态名称 / Final state name |
+| `kind` | string | `"E1"` | 跃迁类型 / Transition type — 如 E1  或 E1,M2 / e.g. E1  or E1,M2 |
+| `m1_diffj` | bool | `false` | M1 跃迁只计算不同 J 的能级之间 / M1 transitions only between levels with different J — 跃迁类型含 M1 时询问 / asked when the types include M1 |
+| `e2_diffj` | bool | `false` | E2 跃迁只计算不同 J 的能级之间 / E2 transitions only between levels with different J — 跃迁类型含 E2 时询问 / asked when the types include E2 |
+| `log` | string | `"out_transition_phase"` | 输出日志文件 / Output log file |
+
+## `rwfnmchfmcdf`
+
+program `rwfnmchfmcdf`
+
+> 把非相对论径向轨道 (如 hf 的 wfn.out) 转换为 GRASP 格式。读取 wfn.inp；输出 rwfn.out。通常先把 wfn.out 复制为 wfn.inp，之后把 rwfn.out 复制为 rwfn.inp 供 rmcdhf 使用。 / Convert non-relativistic radial orbitals (such as wfn.out from hf) to GRASP format. Reads wfn.inp; writes rwfn.out. Usually copy wfn.out to wfn.inp first, and afterwards rwfn.out to rwfn.inp for rmcdhf.
+
+| key | type | default | meaning / 含义 |
+|---|---|---|---|
+| `log` | string | `""` | 输出日志文件 / Output log file |
 
 ## `custom`
 
