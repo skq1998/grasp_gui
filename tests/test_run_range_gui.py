@@ -12,6 +12,7 @@ import calc_panel as panel  # noqa: E402
 import grasp_bg as bg  # noqa: E402
 import grasp_config as config  # noqa: E402
 import grasp_core as core  # noqa: E402
+import remote_panel  # noqa: E402
 from remote_panel import RemoteCalculation  # noqa: E402
 from test_gui import no_dialogs, window  # noqa: E402, F401
 from test_summary import job  # noqa: E402
@@ -241,6 +242,36 @@ def test_slurm_resource_dialog_and_final_confirmation_show_range(qapp, tmp_path,
         method, args = source.calls[-1]
         assert method == "run" and args["server_type"] == "slurm" and args["start"] == 2 and args["end"] == 3
         assert not calc.run_range.isEnabled() and not calc.run_button.isEnabled()
+    finally:
+        calc.close()
+        calc.deleteLater()
+        qapp.sendPostedEvents(None, QEvent.DeferredDelete)
+
+
+def test_run_sends_revision_checked_before_confirmation(qapp, monkeypatch):
+    """确认对话框打开期间标签页的修订号变了：运行请求仍带核对过的修订号，由服务器拒绝过期的请求。"""
+    source = Source()
+    calc = RemoteCalculation(source, "/server/calc")
+    source.setParent(calc)
+
+    class Dialog:
+        modern = False
+
+        def __init__(self, parent, source, directory, plan, args, **kwargs):
+            self.plan = plan
+
+        def exec(self):
+            calc.revision = "reloaded"
+            return QtWidgets.QDialog.Accepted
+
+        def deleteLater(self):
+            pass
+
+    monkeypatch.setattr(remote_panel, "ServerRunDialog", Dialog)
+    try:
+        calc.run_button.click()
+        method, args = source.calls[-1]
+        assert method == "run" and args["revision"] == "rev"
     finally:
         calc.close()
         calc.deleteLater()

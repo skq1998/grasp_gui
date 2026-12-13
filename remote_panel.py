@@ -1560,6 +1560,8 @@ class RemoteCalculation(QWidget):
                 QMessageBox.warning(self, T("远程流程"), T("工作目录记录已被其他程序修改，请重新载入"))
                 self.load()
                 return
+            # 确认对话框打开期间仍会处理回调；运行请求带上这里核对过的修订号，不取对话框关闭时的 self.revision
+            revision = plan["revision"]
             custom = bool(plan["custom_commands"])
             if custom and QMessageBox.question(self, T("自定义命令"),
                     T("远程流程包含可运行任意程序的自定义命令。确认运行吗？") + "\n" +
@@ -1582,7 +1584,7 @@ class RemoteCalculation(QWidget):
                 ssh.save_host_profile(self.source.client, slurm=settings)
                 self.submitting = True
                 self.show_state(None)
-                args = dict(directory=self.directory, revision=self.revision, start=start,
+                args = dict(directory=self.directory, revision=revision, start=start,
                             allow_custom=custom, server_type="slurm", slurm=settings)
                 args.update(range_args)
                 self.source.submit("run", args, self.started)
@@ -1614,7 +1616,7 @@ class RemoteCalculation(QWidget):
                     accept_logout = True
                 else:
                     return
-            args = dict(directory=self.directory, revision=self.revision, start=start, allow_custom=custom,
+            args = dict(directory=self.directory, revision=revision, start=start, allow_custom=custom,
                         user_scope=scope, accept_logout=accept_logout)
             args.update(range_args)
             if settings is not None:
