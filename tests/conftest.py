@@ -61,6 +61,14 @@ def qapp():
     QtWidgets = pytest.importorskip("PySide6.QtWidgets")
     app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
     yield app
+    # 测试留下的顶层窗口在会话结束时删除：否则解释器退出时 PySide 的清理 (destroyQCoreApplication)
+    # 按任意顺序析构它们，PySide6 6.12 下会段错误 (测试全部通过，进程却返回 139)
+    from PySide6.QtCore import QEvent
+
+    for widget in app.topLevelWidgets():
+        widget.close()
+        widget.deleteLater()
+    app.sendPostedEvents(None, QEvent.DeferredDelete)
 
 
 @pytest.fixture(scope="session")
