@@ -278,11 +278,14 @@
    }
   },
   {
-   "step": "custom",
+   "step": "rtransition_phase",
    "vals": {
-    "prog": "rtransition_phase",
-    "args": "",
-    "stdin": "y\ny\neven_n3\nodd_n3\nE1,M2\n",
+    "ci": true,
+    "init": "even_n3",
+    "final": "odd_n3",
+    "kind": "E1,M2",
+    "m1_diffj": false,
+    "e2_diffj": false,
     "log": "out_transition_phase"
    }
   }

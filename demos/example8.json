@@ -193,20 +193,23 @@
    }
   },
   {
-   "step": "custom",
+   "step": "rmixextract",
    "vals": {
-    "prog": "rmixextract",
-    "args": "",
-    "stdin": "0\nn4\ny\n0\nn\n",
+    "state": "n4",
+    "ci": true,
+    "scope": "0",
+    "cutoff": "0",
+    "sort": false,
+    "saveas": "",
     "log": "mix4"
    }
   },
   {
-   "step": "custom",
+   "step": "rdensity",
    "vals": {
-    "prog": "rdensity",
-    "args": "",
-    "stdin": "y\nn4\ny\n2\n",
+    "state": "n4",
+    "ci": true,
+    "order": "2",
     "log": ""
    }
   },
@@ -246,11 +249,14 @@
    }
   },
   {
-   "step": "custom",
+   "step": "rmixextract",
    "vals": {
-    "prog": "rmixextract",
-    "args": "",
-    "stdin": "0\nn4NO\ny\n0\nn\n",
+    "state": "n4NO",
+    "ci": true,
+    "scope": "0",
+    "cutoff": "0",
+    "sort": false,
+    "saveas": "",
     "log": "mix4NO"
    }
   }

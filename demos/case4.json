@@ -351,11 +351,22 @@
    "group": "odd"
   },
   {
-   "step": "custom",
+   "step": "fical",
    "vals": {
-    "prog": "fical",
-    "args": "",
-    "stdin": "n\nevenCI4\noddCI4\ny\ny\nboth\nmeV\ny\ny\n141.907719d0,4.9123d0,2.3d0,0.d0,0.d0,0.d0\n149.920887d0,5.0400d0,2.3d0,0.d0,0.d0,0.d0\n",
+    "state1": "evenCI4",
+    "state2": "oddCI4",
+    "ci": true,
+    "efac": true,
+    "default": false,
+    "kind": "both",
+    "unit": "meV",
+    "rel": true,
+    "soph": true,
+    "m1": "",
+    "m2": "",
+    "dr2": "",
+    "iso1": "141.907719d0,4.9123d0,2.3d0,0.d0,0.d0,0.d0",
+    "iso2": "149.920887d0,5.0400d0,2.3d0,0.d0,0.d0,0.d0",
     "log": "out_fical_spherical"
    }
   },
@@ -369,11 +380,22 @@
    }
   },
   {
-   "step": "custom",
+   "step": "fical",
    "vals": {
-    "prog": "fical",
-    "args": "",
-    "stdin": "n\nevenCI4\noddCI4\ny\ny\nboth\nmeV\ny\ny\n141.907719d0,4.9123d0,2.3d0,0.d0,0.d0,0.d0\n149.920887d0,5.0400d0,2.3d0,0.d0,0.28d0,0.d0\n",
+    "state1": "evenCI4",
+    "state2": "oddCI4",
+    "ci": true,
+    "efac": true,
+    "default": false,
+    "kind": "both",
+    "unit": "meV",
+    "rel": true,
+    "soph": true,
+    "m1": "",
+    "m2": "",
+    "dr2": "",
+    "iso1": "141.907719d0,4.9123d0,2.3d0,0.d0,0.d0,0.d0",
+    "iso2": "149.920887d0,5.0400d0,2.3d0,0.d0,0.28d0,0.d0",
     "log": "out_fical_deformed"
    }
   },
